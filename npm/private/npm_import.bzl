@@ -21,7 +21,11 @@ load(
     _git_reset = "reset",
 )
 load("@rules_js//js:defs.bzl", _js_binary = "js_binary", _js_run_binary = "js_run_binary", _js_test = "js_test")
+
+# buildifier: disable=bzl-visibility
+load("@rules_js//js/private:js_info_files.bzl", _js_info_files = "js_info_files")
 load(":exclude_package_contents_presets.bzl", "EXCLUDE_PACKAGE_CONTENTS_PRESETS")
+load(":npm_lifecycle.bzl", "npm_lifecycle")
 load(":npm_link_package_store.bzl", "npm_link_package_store")
 load(":npm_package_internal.bzl", "npm_package_internal")
 load(":npm_package_store_internal.bzl", "npm_package_store_internal")
@@ -55,29 +59,20 @@ _LINK_JS_PACKAGE_TMPL = """\
 PACKAGE = "{package}"
 VERSION = "{version}"
 _ROOT_PACKAGE = "{root_package}"
-_KEY = "{package_key}"
 _PACKAGE_STORE_NAME = "{package_store_name}"
 
 # Generated npm_imported_package_store_internal() wrapper target for npm package {package}@{version}
 # buildifier: disable=function-docstring
 def npm_imported_package_store_internal():
     _npm_imported_package_store_internal(
-        key = _KEY,
         package = PACKAGE,
         version = VERSION,
         root_package = _ROOT_PACKAGE,
-        deps = {deps},
-        ref_deps = {ref_deps},
-        lc_deps = {lc_deps},
         has_lifecycle_build_target = {has_lifecycle_build_target},
         has_transitive_closure = {has_transitive_closure},
         npm_package_target = "{npm_package_target}",
         package_store_name = _PACKAGE_STORE_NAME,
-        lifecycle_hooks_env = {lifecycle_hooks_env},
-        lifecycle_hooks_execution_requirements = {lifecycle_hooks_execution_requirements},
-        use_default_shell_env = {use_default_shell_env},
-        exclude_package_contents = {exclude_package_contents},
-        exclude_package_contents_presets = {exclude_package_contents_presets},
+        info = Label("{info}"),
     )
 """
 
@@ -85,77 +80,48 @@ def npm_imported_package_store_internal():
 # buildifier: disable=function-docstring
 # buildifier: disable=unnamed-macro
 def npm_imported_package_store_internal(
-        key,
-        package,
-        version,
-        root_package,
-        deps,
-        ref_deps,
-        lc_deps,
-        has_lifecycle_build_target,
-        has_transitive_closure,
-        npm_package_target,
         package_store_name,
-        lifecycle_hooks_env,
-        lifecycle_hooks_execution_requirements,
-        use_default_shell_env,
-        exclude_package_contents,
-        exclude_package_contents_presets):
-    bazel_package = native.package_name()
-    is_root = bazel_package == root_package
-    if not is_root:
-        msg = "No store links in bazel package '{bazel_package}' for npm package npm package {package}@{version}. This is neither the root package nor a link package of this package.".format(
-            bazel_package = bazel_package,
-            package = package,
-            version = version,
-        )
-        fail(msg)
-
-    # Expand presets into patterns
-    expanded_exclude_patterns = _expand_exclude_package_contents_presets(
-        exclude_package_contents if exclude_package_contents else [],
-        exclude_package_contents_presets,
-    )
+        info,
+        npm_package_target,
+        has_transitive_closure,
+        has_lifecycle_build_target,
+        root_package = None,
+        package = None,
+        version = None):
+    if root_package != None and native.package_name() != root_package:
+        fail("No store links in bazel package '{}' for npm package {}@{}. This is neither the root package nor a link package of this package.".format(
+            native.package_name(),
+            package,
+            version,
+        ))
 
     store_target_name = "%s/node_modules/%s" % (utils.package_store_root, package_store_name)
 
-    # reference target used when referenced by a package with cycles
     npm_package_store_internal(
         name = "{}/ref".format(store_target_name),
-        key = key,
-        package = package,
-        version = version,
+        info = info,
         tags = ["manual"],
-        exclude_package_contents = expanded_exclude_patterns,
+        visibility = ["//visibility:public"],
     )
 
-    # post-lifecycle target with reference deps for use in terminal target with transitive closure
     npm_package_store_internal(
         name = "{}/pkg".format(store_target_name),
         src = "{}/pkg_lc".format(store_target_name) if has_lifecycle_build_target else npm_package_target,
-        key = key,
-        package = package,
-        version = version,
-        deps = ref_deps,
+        info = info,
+        deps = info.same_package_label("ref_deps"),
         tags = ["manual"],
-        exclude_package_contents = expanded_exclude_patterns,
+        visibility = ["//visibility:public"],
     )
 
-    # package store target with transitive closure of all npm package dependencies
     npm_package_store_internal(
         name = store_target_name,
         src = None if has_transitive_closure or has_lifecycle_build_target else npm_package_target,
-        key = key,
-        package = package,
-        version = version,
-        deps = deps,
+        info = info,
+        deps = info.same_package_label("deps"),
         visibility = ["//visibility:public"],
         tags = ["manual"],
-        exclude_package_contents = expanded_exclude_patterns,
     )
 
-    # filegroup target that provides a single file which is
-    # package directory for use in $(execpath) and $(rootpath)
     native.filegroup(
         name = "{}/dir".format(store_target_name),
         srcs = [":{}".format(store_target_name)],
@@ -165,78 +131,26 @@ def npm_imported_package_store_internal(
     )
 
     if has_lifecycle_build_target:
-        # pre-lifecycle target with reference deps for use terminal pre-lifecycle target
         npm_package_store_internal(
             name = "{}/pkg_pre_lc_lite".format(store_target_name),
-            key = key,
-            package = package,
-            version = version,
-            deps = ref_deps,
+            info = info,
+            deps = info.same_package_label("ref_deps"),
             tags = ["manual"],
-            exclude_package_contents = expanded_exclude_patterns,
+            visibility = ["//visibility:public"],
         )
 
-        # terminal pre-lifecycle target for use in lifecycle build target below
         npm_package_store_internal(
             name = "{}/pkg_pre_lc".format(store_target_name),
-            key = key,
-            package = package,
-            version = version,
-            deps = lc_deps,
+            info = info,
+            deps = info.same_package_label("lc_deps"),
             tags = ["manual"],
-            exclude_package_contents = expanded_exclude_patterns,
+            visibility = ["//visibility:public"],
         )
 
-        # "node_modules/{package_store_root}/{package_store_name}/node_modules/{package}"
-        lifecycle_output_dir = "node_modules/{}/{}/node_modules/{}".format(utils.package_store_root, package_store_name, package)
-
-        # lifecycle build action
-        _js_run_binary(
-            name = "{}/lc".format(store_target_name),
-            srcs = [
-                npm_package_target,
-                ":{}/pkg_pre_lc".format(store_target_name),
-            ],
-            # js_run_binary runs in the output dir; must add "../../../" because paths are relative to the exec root
-            args = [
-                       package,
-                       "../../../$(execpath {})".format(npm_package_target),
-                       "../../../$(@D)",
-                   ] +
-                   select({
-                       Label("@rules_js//platforms/os:osx"): ["--platform=darwin"],
-                       Label("@rules_js//platforms/os:linux"): ["--platform=linux"],
-                       Label("@rules_js//platforms/os:windows"): ["--platform=win32"],
-                       "//conditions:default": [],
-                   }) +
-                   select({
-                       Label("@rules_js//platforms/cpu:arm64"): ["--arch=arm64"],
-                       Label("@rules_js//platforms/cpu:x86_64"): ["--arch=x64"],
-                       "//conditions:default": [],
-                   }) +
-                   select({
-                       Label("@rules_js//platforms/libc:glibc"): ["--libc=glibc"],
-                       Label("@rules_js//platforms/libc:musl"): ["--libc=musl"],
-                       "//conditions:default": [],
-                   }),
-            copy_srcs_to_bin = False,
-            tool = Label("@rules_js//npm/private/lifecycle/min:bin"),
-            out_dirs = [lifecycle_output_dir],
-            tags = ["manual"],
-            execution_requirements = lifecycle_hooks_execution_requirements,
-            mnemonic = "NpmLifecycleHook",
-            progress_message = "Running lifecycle hooks on npm package %s@%s}" % (package, version),
-            env = lifecycle_hooks_env,
-            use_default_shell_env = use_default_shell_env,
-        )
-
-        # post-lifecycle npm_package
-        npm_package_internal(
-            name = "{}/pkg_lc".format(store_target_name),
-            src = ":{}/lc".format(store_target_name),
-            package = package,
-            version = version,
-            tags = ["manual"],
+        _declare_npm_lifecycle_targets(
+            store_target_name = store_target_name,
+            src = npm_package_target,
+            info = info,
         )
 
 def npm_link_imported_package_store_internal(
@@ -244,13 +158,11 @@ def npm_link_imported_package_store_internal(
         dev,
         root_package,
         link_visibility,
-        bins,
         package_store_name):
     store_target_name = "%s/node_modules/%s" % (utils.package_store_root, package_store_name)
 
     target_name = "node_modules/{}".format(name)
 
-    # terminal package store target to link
     npm_link_package_store(
         name = target_name,
         dev = dev,
@@ -258,16 +170,75 @@ def npm_link_imported_package_store_internal(
         src = "//%s:%s" % (root_package, store_target_name),
         visibility = link_visibility,
         tags = ["manual"],
-        bins = bins,
     )
 
-    # filegroup target that provides a single file which is
-    # package directory for use in $(execpath) and $(rootpath)
     native.filegroup(
         name = "{}/dir".format(target_name),
         srcs = [":" + target_name],
         output_group = utils.package_directory_output_group,
         visibility = link_visibility,
+        tags = ["manual"],
+    )
+
+def _declare_npm_lifecycle_targets(store_target_name, src, info):
+    lifecycle_name = "{}/lc".format(store_target_name)
+    lifecycle_js_info_files = "{}_js_info_files".format(lifecycle_name)
+    lifecycle_runfiles = "{}_runfiles".format(lifecycle_name)
+
+    _js_info_files(
+        name = lifecycle_js_info_files,
+        srcs = [src, ":{}/pkg_pre_lc".format(store_target_name)],
+        include_sources = True,
+        include_types = False,
+        include_transitive_sources = True,
+        include_transitive_types = False,
+        include_npm_sources = True,
+        tags = ["manual"],
+    )
+    native.filegroup(
+        name = lifecycle_runfiles,
+        srcs = [Label("@rules_js//npm/private/lifecycle/min:bin")],
+        output_group = "execroot_data_files",
+        tags = ["manual"],
+    )
+    npm_lifecycle(
+        name = lifecycle_name,
+        info = info,
+        lifecycle = info.same_package_label("lifecycle"),
+        src = src,
+        pre_lifecycle = ":{}/pkg_pre_lc".format(store_target_name),
+        srcs = [":{}".format(lifecycle_js_info_files)] + select({
+            Label("@rules_js//js:_use_execroot_entry_point_true"): [":{}".format(lifecycle_runfiles)],
+            "//conditions:default": [],
+        }),
+        silent_on_success = select({
+            Label("@rules_js//js:_silent_on_success_true"): True,
+            "//conditions:default": False,
+        }),
+        use_execroot_entry_point = select({
+            Label("@rules_js//js:_use_execroot_entry_point_true"): True,
+            "//conditions:default": False,
+        }),
+        platform_args = select({
+            Label("@rules_js//platforms/os:osx"): ["--platform=darwin"],
+            Label("@rules_js//platforms/os:linux"): ["--platform=linux"],
+            Label("@rules_js//platforms/os:windows"): ["--platform=win32"],
+            "//conditions:default": [],
+        }) + select({
+            Label("@rules_js//platforms/cpu:arm64"): ["--arch=arm64"],
+            Label("@rules_js//platforms/cpu:x86_64"): ["--arch=x64"],
+            "//conditions:default": [],
+        }) + select({
+            Label("@rules_js//platforms/libc:glibc"): ["--libc=glibc"],
+            Label("@rules_js//platforms/libc:musl"): ["--libc=musl"],
+            "//conditions:default": [],
+        }),
+        tool = Label("@rules_js//npm/private/lifecycle/min:bin"),
+        tags = ["manual"],
+    )
+    npm_package_internal(
+        name = "{}/pkg_lc".format(store_target_name),
+        src = ":{}/lc".format(store_target_name),
         tags = ["manual"],
     )
 
@@ -280,7 +251,6 @@ def npm_link_imported_package_store_internal(link_name = PACKAGE, dev = False):
         dev,
         root_package = _ROOT_PACKAGE,
         link_visibility = {link_visibility},
-        bins = {bins},
         package_store_name = _PACKAGE_STORE_NAME,
     )
 """
@@ -851,30 +821,25 @@ def _npm_import_links_rule_impl(rctx):
     for ec in rctx.attr.lifecycle_hooks_execution_requirements:
         lifecycle_hooks_execution_requirements[ec] = "1"
 
-    bins = starlark_codegen_utils.to_dict_attr(rctx.attr.bins, 2) if len(rctx.attr.bins) > 0 else "{}"
+    bins = starlark_codegen_utils.to_dict_attr(rctx.attr.bins, 1) if len(rctx.attr.bins) > 0 else "{}"
 
     public_visibility = ("//visibility:public" in rctx.attr.package_visibility)
+    expanded_exclude_package_contents = _expand_exclude_package_contents_presets(
+        rctx.attr.exclude_package_contents,
+        rctx.attr.exclude_package_contents_presets,
+    )
 
     npm_link_pkg_bzl_vars = dict(
-        deps = _to_deps_attr(deps, deps_oss, deps_cpus),
         npm_package_target = npm_package_target,
-        lc_deps = _to_deps_attr(lc_deps, deps_oss, deps_cpus) if has_lifecycle_build_target else "{}",
         has_lifecycle_build_target = has_lifecycle_build_target,
         has_transitive_closure = has_transitive_closure,
-        lifecycle_hooks_execution_requirements = starlark_codegen_utils.to_dict_attr(lifecycle_hooks_execution_requirements, 2),
-        lifecycle_hooks_env = starlark_codegen_utils.to_dict_attr(lifecycle_hooks_env),
         link_visibility = rctx.attr.package_visibility,
         public_visibility = str(public_visibility),
-        package_key = rctx.attr.key,
         package = rctx.attr.package,
-        ref_deps = _to_deps_attr(ref_deps, deps_oss, deps_cpus),
+        package_store_name = package_store_name,
         root_package = rctx.attr.root_package,
         version = rctx.attr.version,
-        package_store_name = package_store_name,
-        bins = bins,
-        use_default_shell_env = rctx.attr.lifecycle_hooks_use_default_shell_env,
-        exclude_package_contents = starlark_codegen_utils.to_list_attr(rctx.attr.exclude_package_contents),
-        exclude_package_contents_presets = starlark_codegen_utils.to_list_attr(rctx.attr.exclude_package_contents_presets),
+        info = "@@{}//:info".format(rctx.name),
     )
 
     npm_link_package_bzl = [
@@ -891,7 +856,77 @@ def _npm_import_links_rule_impl(rctx):
 
     rctx.file(_DEFS_BZL_FILENAME, generated_by_prefix + "\n" + "\n".join(npm_link_package_bzl))
 
-    rctx.file("BUILD.bazel", "exports_files(%s)" % starlark_codegen_utils.to_list_attr([_DEFS_BZL_FILENAME]))
+    absolute_deps, absolute_deps_oss, absolute_deps_cpus = _absolute_deps(
+        deps,
+        deps_oss,
+        deps_cpus,
+        rctx.attr.root_package,
+        rctx.attr.link_workspace,
+    )
+    absolute_ref_deps, absolute_ref_deps_oss, absolute_ref_deps_cpus = _absolute_deps(
+        ref_deps,
+        deps_oss,
+        deps_cpus,
+        rctx.attr.root_package,
+        rctx.attr.link_workspace,
+    )
+    absolute_lc_deps, absolute_lc_deps_oss, absolute_lc_deps_cpus = _absolute_deps(
+        lc_deps,
+        deps_oss,
+        deps_cpus,
+        rctx.attr.root_package,
+        rctx.attr.link_workspace,
+    )
+    links_build = [
+        """# buildifier: disable=bzl-visibility""",
+        """load("@rules_js//npm/private:npm_links.bzl", "npm_links_deps", "npm_links_info"{})""".format(
+            ', "npm_links_lifecycle"' if has_lifecycle_build_target else "",
+        ),
+        "",
+        "npm_links_info(",
+        '    name = "info",',
+        "    key = {},".format(json.encode(rctx.attr.key)),
+        "    package = {},".format(json.encode(rctx.attr.package)),
+        "    version = {},".format(json.encode(rctx.attr.version)),
+        "    exclude_package_contents = {},".format(starlark_codegen_utils.to_list_attr(expanded_exclude_package_contents, 1)),
+        "    bins = {},".format(bins),
+        '    visibility = ["//visibility:public"],',
+        ")",
+        "",
+        "npm_links_deps(",
+        '    name = "deps",',
+        "    deps = {},".format(_to_deps_attr(absolute_deps, absolute_deps_oss, absolute_deps_cpus, 1)),
+        '    visibility = ["//visibility:public"],',
+        ")",
+        "",
+        "npm_links_deps(",
+        '    name = "ref_deps",',
+        "    deps = {},".format(_to_deps_attr(absolute_ref_deps, absolute_ref_deps_oss, absolute_ref_deps_cpus, 1)),
+        '    visibility = ["//visibility:public"],',
+        ")",
+    ]
+    if has_lifecycle_build_target:
+        links_build.extend([
+            "",
+            "npm_links_lifecycle(",
+            '    name = "lifecycle",',
+            "    env = {},".format(starlark_codegen_utils.to_dict_attr(lifecycle_hooks_env, 1)),
+            "    execution_requirements = {},".format(starlark_codegen_utils.to_dict_attr(lifecycle_hooks_execution_requirements, 1)),
+            "    use_default_shell_env = {},".format(str(rctx.attr.lifecycle_hooks_use_default_shell_env)),
+            '    visibility = ["//visibility:public"],',
+            ")",
+            "",
+            "npm_links_deps(",
+            '    name = "lc_deps",',
+            "    deps = {},".format(_to_deps_attr(absolute_lc_deps, absolute_lc_deps_oss, absolute_lc_deps_cpus, 1)),
+            '    visibility = ["//visibility:public"],',
+            ")",
+        ])
+    links_build.extend([
+        "",
+        "exports_files({})".format(starlark_codegen_utils.to_list_attr(["BUILD.bazel", _DEFS_BZL_FILENAME])),
+    ])
+    rctx.file("BUILD.bazel", generated_by_prefix + "\n" + "\n".join(links_build) + "\n")
 
     # Support bazel <v8.3 by returning None if repo_metadata is not defined
     if not hasattr(rctx, "repo_metadata"):
@@ -899,7 +934,21 @@ def _npm_import_links_rule_impl(rctx):
 
     return rctx.repo_metadata(reproducible = True)
 
-def _to_deps_attr(deps, deps_oss, deps_cpus):
+def _absolute_deps(deps, deps_oss, deps_cpus, root_package, link_workspace):
+    def _absolute(label):
+        # Generated label strings include their source quotes for starlark_codegen_utils.
+        target = label[1:-1]
+        if target.startswith(":"):
+            workspace = "@{}".format(link_workspace) if link_workspace else "@@"
+            return '"{}//{}{}"'.format(workspace, root_package, target)
+        return label
+
+    absolute_deps = {_absolute(label): aliases for label, aliases in deps.items()}
+    absolute_deps_oss = {_absolute(label): value for label, value in deps_oss.items()}
+    absolute_deps_cpus = {_absolute(label): value for label, value in deps_cpus.items()}
+    return (absolute_deps, absolute_deps_oss, absolute_deps_cpus)
+
+def _to_deps_attr(deps, deps_oss, deps_cpus, indent_count = 2):
     # Must split the deps into groups that share the same constraints based on
     # cpu and os conditions.
     # A bazel select() can only have one truthy condition so constraints such as:
@@ -935,7 +984,7 @@ def _to_deps_attr(deps, deps_oss, deps_cpus):
         unconstrained,
         [v for v in constrained.values() if len(v) > 0],
         quote_key = False,
-        indent_count = 2,
+        indent_count = indent_count,
     )
 
 _COMMON_ATTRS = {
@@ -1207,6 +1256,7 @@ npm_import_links_rule = repository_rule(
     attrs = _ATTRS_LINKS | _INTERNAL_COMMON_ATTRS | {
         "deps_oss": attr.string_list_dict(),
         "deps_cpus": attr.string_list_dict(),
+        "link_workspace": attr.string(),
         "transitive_closure": attr.string_list_dict(doc = "Mapping of package store entry labels to a list of names to reference that package as"),
     },
 )
@@ -1298,6 +1348,7 @@ def npm_import(
         package = package,
         version = version,
         root_package = root_package,
+        link_workspace = link_workspace,
         deps = deps,
         deps_oss = deps_oss,
         deps_cpus = deps_cpus,
