@@ -11,155 +11,20 @@ load(
 PACKAGE = "rollup"
 VERSION = "4.55.2"
 _ROOT_PACKAGE = ""
-_KEY = "rollup@4.55.2"
 _PACKAGE_STORE_NAME = "rollup@4.55.2"
 
 # Generated npm_imported_package_store_internal() wrapper target for npm package rollup@4.55.2
 # buildifier: disable=function-docstring
 def npm_imported_package_store_internal():
     _npm_imported_package_store_internal(
-        key = _KEY,
         package = PACKAGE,
         version = VERSION,
         root_package = _ROOT_PACKAGE,
-        deps = {
-            ":.aspect_rules_js/node_modules/@types+estree@1.0.8": "@types/estree",
-        } | select({
-            "@@//platforms/pnpm:darwin": {
-                ":.aspect_rules_js/node_modules/fsevents@2.3.3": "fsevents",
-            },
-            "//conditions:default": {},
-        }) | select({
-            "@@//platforms/pnpm:android_arm": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-android-arm-eabi@4.55.2": "@rollup/rollup-android-arm-eabi",
-            },
-            "@@//platforms/pnpm:android_arm64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-android-arm64@4.55.2": "@rollup/rollup-android-arm64",
-            },
-            "@@//platforms/pnpm:darwin_arm64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-darwin-arm64@4.55.2": "@rollup/rollup-darwin-arm64",
-            },
-            "@@//platforms/pnpm:darwin_x64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-darwin-x64@4.55.2": "@rollup/rollup-darwin-x64",
-            },
-            "@@//platforms/pnpm:freebsd_arm64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-freebsd-arm64@4.55.2": "@rollup/rollup-freebsd-arm64",
-            },
-            "@@//platforms/pnpm:freebsd_x64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-freebsd-x64@4.55.2": "@rollup/rollup-freebsd-x64",
-            },
-            "@@//platforms/pnpm:linux_arm": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-arm-gnueabihf@4.55.2": "@rollup/rollup-linux-arm-gnueabihf",
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-arm-musleabihf@4.55.2": "@rollup/rollup-linux-arm-musleabihf",
-            },
-            "@@//platforms/pnpm:linux_arm64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-arm64-gnu@4.55.2": "@rollup/rollup-linux-arm64-gnu",
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-arm64-musl@4.55.2": "@rollup/rollup-linux-arm64-musl",
-            },
-            "@@//platforms/pnpm:linux_ppc64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-ppc64-gnu@4.55.2": "@rollup/rollup-linux-ppc64-gnu",
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-ppc64-musl@4.55.2": "@rollup/rollup-linux-ppc64-musl",
-            },
-            "@@//platforms/pnpm:linux_riscv64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-riscv64-gnu@4.55.2": "@rollup/rollup-linux-riscv64-gnu",
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-riscv64-musl@4.55.2": "@rollup/rollup-linux-riscv64-musl",
-            },
-            "@@//platforms/pnpm:linux_s390x": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-s390x-gnu@4.55.2": "@rollup/rollup-linux-s390x-gnu",
-            },
-            "@@//platforms/pnpm:linux_x64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-x64-gnu@4.55.2": "@rollup/rollup-linux-x64-gnu",
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-x64-musl@4.55.2": "@rollup/rollup-linux-x64-musl",
-            },
-            "@@//platforms/pnpm:openbsd_x64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-openbsd-x64@4.55.2": "@rollup/rollup-openbsd-x64",
-            },
-            "@@//platforms/pnpm:win32_arm64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-win32-arm64-msvc@4.55.2": "@rollup/rollup-win32-arm64-msvc",
-            },
-            "@@//platforms/pnpm:win32_ia32": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-win32-ia32-msvc@4.55.2": "@rollup/rollup-win32-ia32-msvc",
-            },
-            "@@//platforms/pnpm:win32_x64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-win32-x64-gnu@4.55.2": "@rollup/rollup-win32-x64-gnu",
-                ":.aspect_rules_js/node_modules/@rollup+rollup-win32-x64-msvc@4.55.2": "@rollup/rollup-win32-x64-msvc",
-            },
-            "//conditions:default": {},
-        }),
-        ref_deps = {
-            ":.aspect_rules_js/node_modules/@types+estree@1.0.8/ref": "@types/estree",
-        } | select({
-            "@@//platforms/pnpm:darwin": {
-                ":.aspect_rules_js/node_modules/fsevents@2.3.3/ref": "fsevents",
-            },
-            "//conditions:default": {},
-        }) | select({
-            "@@//platforms/pnpm:android_arm": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-android-arm-eabi@4.55.2/ref": "@rollup/rollup-android-arm-eabi",
-            },
-            "@@//platforms/pnpm:android_arm64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-android-arm64@4.55.2/ref": "@rollup/rollup-android-arm64",
-            },
-            "@@//platforms/pnpm:darwin_arm64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-darwin-arm64@4.55.2/ref": "@rollup/rollup-darwin-arm64",
-            },
-            "@@//platforms/pnpm:darwin_x64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-darwin-x64@4.55.2/ref": "@rollup/rollup-darwin-x64",
-            },
-            "@@//platforms/pnpm:freebsd_arm64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-freebsd-arm64@4.55.2/ref": "@rollup/rollup-freebsd-arm64",
-            },
-            "@@//platforms/pnpm:freebsd_x64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-freebsd-x64@4.55.2/ref": "@rollup/rollup-freebsd-x64",
-            },
-            "@@//platforms/pnpm:linux_arm": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-arm-gnueabihf@4.55.2/ref": "@rollup/rollup-linux-arm-gnueabihf",
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-arm-musleabihf@4.55.2/ref": "@rollup/rollup-linux-arm-musleabihf",
-            },
-            "@@//platforms/pnpm:linux_arm64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-arm64-gnu@4.55.2/ref": "@rollup/rollup-linux-arm64-gnu",
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-arm64-musl@4.55.2/ref": "@rollup/rollup-linux-arm64-musl",
-            },
-            "@@//platforms/pnpm:linux_ppc64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-ppc64-gnu@4.55.2/ref": "@rollup/rollup-linux-ppc64-gnu",
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-ppc64-musl@4.55.2/ref": "@rollup/rollup-linux-ppc64-musl",
-            },
-            "@@//platforms/pnpm:linux_riscv64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-riscv64-gnu@4.55.2/ref": "@rollup/rollup-linux-riscv64-gnu",
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-riscv64-musl@4.55.2/ref": "@rollup/rollup-linux-riscv64-musl",
-            },
-            "@@//platforms/pnpm:linux_s390x": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-s390x-gnu@4.55.2/ref": "@rollup/rollup-linux-s390x-gnu",
-            },
-            "@@//platforms/pnpm:linux_x64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-x64-gnu@4.55.2/ref": "@rollup/rollup-linux-x64-gnu",
-                ":.aspect_rules_js/node_modules/@rollup+rollup-linux-x64-musl@4.55.2/ref": "@rollup/rollup-linux-x64-musl",
-            },
-            "@@//platforms/pnpm:openbsd_x64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-openbsd-x64@4.55.2/ref": "@rollup/rollup-openbsd-x64",
-            },
-            "@@//platforms/pnpm:win32_arm64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-win32-arm64-msvc@4.55.2/ref": "@rollup/rollup-win32-arm64-msvc",
-            },
-            "@@//platforms/pnpm:win32_ia32": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-win32-ia32-msvc@4.55.2/ref": "@rollup/rollup-win32-ia32-msvc",
-            },
-            "@@//platforms/pnpm:win32_x64": {
-                ":.aspect_rules_js/node_modules/@rollup+rollup-win32-x64-gnu@4.55.2/ref": "@rollup/rollup-win32-x64-gnu",
-                ":.aspect_rules_js/node_modules/@rollup+rollup-win32-x64-msvc@4.55.2/ref": "@rollup/rollup-win32-x64-msvc",
-            },
-            "//conditions:default": {},
-        }),
-        lc_deps = {},
         has_lifecycle_build_target = False,
         has_transitive_closure = False,
         npm_package_target = "@@_main~npm~npm__rollup__4.55.2//:pkg",
         package_store_name = _PACKAGE_STORE_NAME,
-        lifecycle_hooks_env = {},
-        lifecycle_hooks_execution_requirements = {},
-        use_default_shell_env = False,
-        exclude_package_contents = [],
-        exclude_package_contents_presets = ["basic"],
+        info = Label("@@_main~npm~npm__rollup__4.55.2__links//:info"),
     )
 
 # Generated npm_link_imported_package_store_internal() for npm package rollup@4.55.2
@@ -170,7 +35,6 @@ def npm_link_imported_package_store_internal(link_name = PACKAGE, dev = False):
         dev,
         root_package = _ROOT_PACKAGE,
         link_visibility = ["//visibility:public"],
-        bins = {},
         package_store_name = _PACKAGE_STORE_NAME,
     )
 

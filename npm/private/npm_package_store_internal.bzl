@@ -1,36 +1,32 @@
-"npm_package_store_internal rule"
+"Private provider-backed npm package store rule."
 
+load(":npm_links.bzl", "NpmLinksDepsInfo", "NpmLinksInfo")
 load(":npm_package_store.bzl", _npm_package_store_lib = "npm_package_store_lib")
 
-_INTERNAL_ATTRS_STORE = _npm_package_store_lib.attrs | {
-    "key": attr.string(mandatory = True),
+_INTERNAL_ATTRS_STORE = {
+    name: attr
+    for name, attr in _npm_package_store_lib.attrs.items()
+    if name not in ["deps", "exclude_package_contents", "package", "src", "version"]
+} | {
     "src": attr.label(
-        doc = """A target providing a `NpmPackageInfo` or `JsInfo` containing the package sources.
+        doc = """An optional package source.
 
-        Can be left unspecified to allow for npm_link_package "reference" targets. `npm_link_package`
-        targets without a `src` are used internally by `npm_import` to create "reference"
-        `npm_link_package` targets in order to break circular dependencies between 3rd party npm
-        dependencies. This pattern is not recommended outside of `npm_import` as it adds
-        complication. Outside our `npm_import` you should structure you `npm_link_package` targets in
-        a DAG (without cycles).
+        Reference targets omit the source to break circular npm dependency graphs.
         """,
     ),
-    "package": attr.string(
-        doc = """The package name to link to.
-        
-        Takes precedence over the package name in the `NpmPackageInfo` src.""",
-        mandatory = True,
+    "deps": attr.label(
+        doc = "Dependencies provided by a lazily fetched links repository.",
+        providers = [NpmLinksDepsInfo],
     ),
-    "version": attr.string(
-        doc = """The package version to link to.
-        
-        Takes precedence over the package version in the `NpmPackageInfo` src.""",
+    "info": attr.label(
+        doc = "Package metadata provided by a lazily fetched links repository.",
         mandatory = True,
+        providers = [NpmLinksInfo],
     ),
 }
 
 npm_package_store_internal = rule(
-    implementation = _npm_package_store_lib.implementation,
+    implementation = _npm_package_store_lib.provider_implementation,
     attrs = _INTERNAL_ATTRS_STORE,
     provides = _npm_package_store_lib.provides,
     toolchains = _npm_package_store_lib.toolchains,

@@ -11,44 +11,20 @@ load(
 PACKAGE = "es5-ext"
 VERSION = "0.10.64"
 _ROOT_PACKAGE = ""
-_KEY = "es5-ext@0.10.64"
 _PACKAGE_STORE_NAME = "es5-ext@0.10.64"
 
 # Generated npm_imported_package_store_internal() wrapper target for npm package es5-ext@0.10.64
 # buildifier: disable=function-docstring
 def npm_imported_package_store_internal():
     _npm_imported_package_store_internal(
-        key = _KEY,
         package = PACKAGE,
         version = VERSION,
         root_package = _ROOT_PACKAGE,
-        deps = {
-            ":.aspect_rules_js/node_modules/es5-ext@0.10.64/pkg": "es5-ext",
-            ":.aspect_rules_js/node_modules/d@1.0.2/pkg": "d",
-            ":.aspect_rules_js/node_modules/es6-iterator@2.0.3/pkg": "es6-iterator",
-            ":.aspect_rules_js/node_modules/es6-symbol@3.1.4/pkg": "es6-symbol",
-            ":.aspect_rules_js/node_modules/esniff@2.0.1/pkg": "esniff",
-            ":.aspect_rules_js/node_modules/event-emitter@0.3.5/pkg": "event-emitter",
-            ":.aspect_rules_js/node_modules/ext@1.7.0/pkg": "ext",
-            ":.aspect_rules_js/node_modules/next-tick@1.1.0/pkg": "next-tick",
-            ":.aspect_rules_js/node_modules/type@2.7.3/pkg": "type",
-        },
-        ref_deps = {
-            ":.aspect_rules_js/node_modules/es6-iterator@2.0.3/ref": "es6-iterator",
-            ":.aspect_rules_js/node_modules/es6-symbol@3.1.4/ref": "es6-symbol",
-            ":.aspect_rules_js/node_modules/esniff@2.0.1/ref": "esniff",
-            ":.aspect_rules_js/node_modules/next-tick@1.1.0/ref": "next-tick",
-        },
-        lc_deps = {},
         has_lifecycle_build_target = False,
         has_transitive_closure = True,
         npm_package_target = "@@_main~npm~npm__es5-ext__0.10.64//:pkg",
         package_store_name = _PACKAGE_STORE_NAME,
-        lifecycle_hooks_env = {},
-        lifecycle_hooks_execution_requirements = {},
-        use_default_shell_env = False,
-        exclude_package_contents = [],
-        exclude_package_contents_presets = ["basic"],
+        info = Label("@@_main~npm~npm__es5-ext__0.10.64__links//:info"),
     )
 
 # Generated npm_link_imported_package_store_internal() for npm package es5-ext@0.10.64
@@ -59,7 +35,6 @@ def npm_link_imported_package_store_internal(link_name = PACKAGE, dev = False):
         dev,
         root_package = _ROOT_PACKAGE,
         link_visibility = ["//visibility:public"],
-        bins = {},
         package_store_name = _PACKAGE_STORE_NAME,
     )
 

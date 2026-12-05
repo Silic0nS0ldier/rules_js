@@ -11,39 +11,20 @@ load(
 PACKAGE = "rollup"
 VERSION = "2.14.0"
 _ROOT_PACKAGE = "<LOCKVERSION>"
-_KEY = "rollup@2.14.0"
 _PACKAGE_STORE_NAME = "rollup@2.14.0"
 
 # Generated npm_imported_package_store_internal() wrapper target for npm package rollup@2.14.0
 # buildifier: disable=function-docstring
 def npm_imported_package_store_internal():
     _npm_imported_package_store_internal(
-        key = _KEY,
         package = PACKAGE,
         version = VERSION,
         root_package = _ROOT_PACKAGE,
-        deps = select({
-            "@@rules_js~//platforms/pnpm:darwin": {
-                ":.aspect_rules_js/node_modules/fsevents@2.3.3": "fsevents",
-            },
-            "//conditions:default": {},
-        }),
-        ref_deps = select({
-            "@@rules_js~//platforms/pnpm:darwin": {
-                ":.aspect_rules_js/node_modules/fsevents@2.3.3/ref": "fsevents",
-            },
-            "//conditions:default": {},
-        }),
-        lc_deps = {},
         has_lifecycle_build_target = False,
         has_transitive_closure = False,
         npm_package_target = "@@rules_js~~npm~lock-<LOCKVERSION>__rollup__2.14.0//:pkg",
         package_store_name = _PACKAGE_STORE_NAME,
-        lifecycle_hooks_env = {},
-        lifecycle_hooks_execution_requirements = {},
-        use_default_shell_env = False,
-        exclude_package_contents = [],
-        exclude_package_contents_presets = ["basic"],
+        info = Label("@@rules_js~~npm~lock-<LOCKVERSION>__rollup__2.14.0__links//:info"),
     )
 
 # Generated npm_link_imported_package_store_internal() for npm package rollup@2.14.0
@@ -54,7 +35,6 @@ def npm_link_imported_package_store_internal(link_name = PACKAGE, dev = False):
         dev,
         root_package = _ROOT_PACKAGE,
         link_visibility = ["//visibility:public"],
-        bins = {},
         package_store_name = _PACKAGE_STORE_NAME,
     )
 

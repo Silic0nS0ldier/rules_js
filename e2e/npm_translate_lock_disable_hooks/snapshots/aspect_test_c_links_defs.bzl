@@ -11,29 +11,20 @@ load(
 PACKAGE = "@aspect-test/c"
 VERSION = "2.0.0"
 _ROOT_PACKAGE = ""
-_KEY = "@aspect-test/c@2.0.0"
 _PACKAGE_STORE_NAME = "@aspect-test+c@2.0.0"
 
 # Generated npm_imported_package_store_internal() wrapper target for npm package @aspect-test/c@2.0.0
 # buildifier: disable=function-docstring
 def npm_imported_package_store_internal():
     _npm_imported_package_store_internal(
-        key = _KEY,
         package = PACKAGE,
         version = VERSION,
         root_package = _ROOT_PACKAGE,
-        deps = {},
-        ref_deps = {},
-        lc_deps = {},
         has_lifecycle_build_target = False,
         has_transitive_closure = False,
         npm_package_target = "@@rules_js~~npm~npm__at_aspect-test_c__2.0.0//:pkg",
         package_store_name = _PACKAGE_STORE_NAME,
-        lifecycle_hooks_env = {},
-        lifecycle_hooks_execution_requirements = {},
-        use_default_shell_env = False,
-        exclude_package_contents = [],
-        exclude_package_contents_presets = ["basic"],
+        info = Label("@@rules_js~~npm~npm__at_aspect-test_c__2.0.0__links//:info"),
     )
 
 # Generated npm_link_imported_package_store_internal() for npm package @aspect-test/c@2.0.0
@@ -44,7 +35,6 @@ def npm_link_imported_package_store_internal(link_name = PACKAGE, dev = False):
         dev,
         root_package = _ROOT_PACKAGE,
         link_visibility = ["//visibility:public"],
-        bins = {},
         package_store_name = _PACKAGE_STORE_NAME,
     )
 

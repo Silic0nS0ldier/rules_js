@@ -11,81 +11,20 @@ load(
 PACKAGE = "google-closure-compiler"
 VERSION = "20251111.0.0"
 _ROOT_PACKAGE = ""
-_KEY = "google-closure-compiler@20251111.0.0"
 _PACKAGE_STORE_NAME = "google-closure-compiler@20251111.0.0"
 
 # Generated npm_imported_package_store_internal() wrapper target for npm package google-closure-compiler@20251111.0.0
 # buildifier: disable=function-docstring
 def npm_imported_package_store_internal():
     _npm_imported_package_store_internal(
-        key = _KEY,
         package = PACKAGE,
         version = VERSION,
         root_package = _ROOT_PACKAGE,
-        deps = {
-            ":.aspect_rules_js/node_modules/chalk@5.1.1": "chalk",
-            ":.aspect_rules_js/node_modules/google-closure-compiler-java@20251111.0.0": "google-closure-compiler-java",
-            ":.aspect_rules_js/node_modules/minimist@1.2.8": "minimist",
-            ":.aspect_rules_js/node_modules/vinyl@3.0.1": "vinyl",
-            ":.aspect_rules_js/node_modules/vinyl-sourcemaps-apply@0.2.1": "vinyl-sourcemaps-apply",
-        } | select({
-            "@@//platforms/pnpm:linux_ia32": {
-                ":.aspect_rules_js/node_modules/google-closure-compiler-linux@20251111.0.0": "google-closure-compiler-linux",
-            },
-            "@@//platforms/pnpm:linux_x64": {
-                ":.aspect_rules_js/node_modules/google-closure-compiler-linux@20251111.0.0": "google-closure-compiler-linux",
-            },
-            "@@//platforms/pnpm:linux_arm64": {
-                ":.aspect_rules_js/node_modules/google-closure-compiler-linux-arm64@20251111.0.0": "google-closure-compiler-linux-arm64",
-            },
-            "@@//platforms/pnpm:darwin_arm64": {
-                ":.aspect_rules_js/node_modules/google-closure-compiler-macos@20251111.0.0": "google-closure-compiler-macos",
-            },
-            "@@//platforms/pnpm:win32_ia32": {
-                ":.aspect_rules_js/node_modules/google-closure-compiler-windows@20251111.0.0": "google-closure-compiler-windows",
-            },
-            "@@//platforms/pnpm:win32_x64": {
-                ":.aspect_rules_js/node_modules/google-closure-compiler-windows@20251111.0.0": "google-closure-compiler-windows",
-            },
-            "//conditions:default": {},
-        }),
-        ref_deps = {
-            ":.aspect_rules_js/node_modules/chalk@5.1.1/ref": "chalk",
-            ":.aspect_rules_js/node_modules/google-closure-compiler-java@20251111.0.0/ref": "google-closure-compiler-java",
-            ":.aspect_rules_js/node_modules/minimist@1.2.8/ref": "minimist",
-            ":.aspect_rules_js/node_modules/vinyl@3.0.1/ref": "vinyl",
-            ":.aspect_rules_js/node_modules/vinyl-sourcemaps-apply@0.2.1/ref": "vinyl-sourcemaps-apply",
-        } | select({
-            "@@//platforms/pnpm:linux_ia32": {
-                ":.aspect_rules_js/node_modules/google-closure-compiler-linux@20251111.0.0/ref": "google-closure-compiler-linux",
-            },
-            "@@//platforms/pnpm:linux_x64": {
-                ":.aspect_rules_js/node_modules/google-closure-compiler-linux@20251111.0.0/ref": "google-closure-compiler-linux",
-            },
-            "@@//platforms/pnpm:linux_arm64": {
-                ":.aspect_rules_js/node_modules/google-closure-compiler-linux-arm64@20251111.0.0/ref": "google-closure-compiler-linux-arm64",
-            },
-            "@@//platforms/pnpm:darwin_arm64": {
-                ":.aspect_rules_js/node_modules/google-closure-compiler-macos@20251111.0.0/ref": "google-closure-compiler-macos",
-            },
-            "@@//platforms/pnpm:win32_ia32": {
-                ":.aspect_rules_js/node_modules/google-closure-compiler-windows@20251111.0.0/ref": "google-closure-compiler-windows",
-            },
-            "@@//platforms/pnpm:win32_x64": {
-                ":.aspect_rules_js/node_modules/google-closure-compiler-windows@20251111.0.0/ref": "google-closure-compiler-windows",
-            },
-            "//conditions:default": {},
-        }),
-        lc_deps = {},
         has_lifecycle_build_target = False,
         has_transitive_closure = False,
         npm_package_target = "@@_main~npm~npm__google-closure-compiler__20251111.0.0//:pkg",
         package_store_name = _PACKAGE_STORE_NAME,
-        lifecycle_hooks_env = {},
-        lifecycle_hooks_execution_requirements = {},
-        use_default_shell_env = False,
-        exclude_package_contents = [],
-        exclude_package_contents_presets = ["basic"],
+        info = Label("@@_main~npm~npm__google-closure-compiler__20251111.0.0__links//:info"),
     )
 
 # Generated npm_link_imported_package_store_internal() for npm package google-closure-compiler@20251111.0.0
@@ -96,7 +35,6 @@ def npm_link_imported_package_store_internal(link_name = PACKAGE, dev = False):
         dev,
         root_package = _ROOT_PACKAGE,
         link_visibility = ["//visibility:public"],
-        bins = {},
         package_store_name = _PACKAGE_STORE_NAME,
     )
 

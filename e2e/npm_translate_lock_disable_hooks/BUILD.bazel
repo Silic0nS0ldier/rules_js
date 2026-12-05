@@ -15,6 +15,7 @@ write_source_files(
     name = "write_npm_translate_lock_defs",
     files = {
         "snapshots/defs.bzl": "@npm//:defs.bzl",
+        "snapshots/aspect_test_c_links_BUILD.bazel": "@npm__at_aspect-test_c__2.0.0__links//:BUILD.bazel",
         "snapshots/aspect_test_c_links_defs.bzl": "@npm__at_aspect-test_c__2.0.0__links//:defs.bzl",
     },
     tags = [

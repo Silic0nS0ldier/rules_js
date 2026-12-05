@@ -11,35 +11,20 @@ load(
 PACKAGE = "unused"
 VERSION = "0.2.2"
 _ROOT_PACKAGE = ""
-_KEY = "unused@0.2.2"
 _PACKAGE_STORE_NAME = "unused@0.2.2"
 
 # Generated npm_imported_package_store_internal() wrapper target for npm package unused@0.2.2
 # buildifier: disable=function-docstring
 def npm_imported_package_store_internal():
     _npm_imported_package_store_internal(
-        key = _KEY,
         package = PACKAGE,
         version = VERSION,
         root_package = _ROOT_PACKAGE,
-        deps = {
-            ":.aspect_rules_js/node_modules/esprima@1.0.0": "esprima",
-            ":.aspect_rules_js/node_modules/optimist@0.6.0": "optimist",
-        },
-        ref_deps = {
-            ":.aspect_rules_js/node_modules/esprima@1.0.0/ref": "esprima",
-            ":.aspect_rules_js/node_modules/optimist@0.6.0/ref": "optimist",
-        },
-        lc_deps = {},
         has_lifecycle_build_target = False,
         has_transitive_closure = False,
         npm_package_target = "@@_main~npm~npm__unused__0.2.2//:pkg",
         package_store_name = _PACKAGE_STORE_NAME,
-        lifecycle_hooks_env = {},
-        lifecycle_hooks_execution_requirements = {},
-        use_default_shell_env = False,
-        exclude_package_contents = [],
-        exclude_package_contents_presets = ["basic"],
+        info = Label("@@_main~npm~npm__unused__0.2.2__links//:info"),
     )
 
 # Generated npm_link_imported_package_store_internal() for npm package unused@0.2.2
@@ -50,7 +35,6 @@ def npm_link_imported_package_store_internal(link_name = PACKAGE, dev = False):
         dev,
         root_package = _ROOT_PACKAGE,
         link_visibility = ["//npm/private/test:__subpackages__"],
-        bins = {},
         package_store_name = _PACKAGE_STORE_NAME,
     )
 

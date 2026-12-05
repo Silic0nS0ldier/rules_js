@@ -229,7 +229,20 @@ def npm_link_all_packages(name = "node_modules", imported_links = [], prod = Tru
     defs_bzl_header = []
 
     # The store invocations and setup code done once at the root package
-    stores_bzl = []
+    stores_bzl = [
+        """        for package_store_name, import_repo_name in _STORES:""",
+        """            _npm_imported_package_store(""",
+        """                package_store_name = package_store_name,""",
+        """                info = Label("@{}__links//:info".format(import_repo_name)),""",
+        """                npm_package_target = (_SOURCE_OVERRIDES[package_store_name] if package_store_name in _SOURCE_OVERRIDES else Label("@{}//:pkg".format(import_repo_name))),""",
+        """                has_transitive_closure = package_store_name in _TRANSITIVE_CLOSURE_STORES,""",
+        """                has_lifecycle_build_target = package_store_name in _LIFECYCLE_STORES,""",
+        """            )""",
+    ]
+    stores = []
+    source_overrides = {}
+    lifecycle_stores = []
+    transitive_closure_stores = []
 
     # The code for the first-party link factory functions
     link_factories_bzl = []
@@ -241,24 +254,21 @@ def npm_link_all_packages(name = "node_modules", imported_links = [], prod = Tru
     links_targets = {}
 
     # Generate the store_bzl and associated links_* code for every npm package
-    for (i, _import) in enumerate(npm_imports):
-        defs_bzl = "@%s%s//:defs.bzl" % (_import.repo_name, utils.links_repo_suffix)
-        if _import.link_packages:
-            defs_bzl_header.append(
-                """load("{defs_bzl}", link_{i} = "npm_link_imported_package_store_internal", store_{i} = "npm_imported_package_store_internal")""".format(
-                    defs_bzl = defs_bzl,
-                    i = i,
-                ),
-            )
-        else:
-            defs_bzl_header.append(
-                """load("{defs_bzl}", store_{i} = "npm_imported_package_store_internal")""".format(
-                    defs_bzl = defs_bzl,
-                    i = i,
-                ),
-            )
-
-        stores_bzl.append("""        store_{i}()""".format(i = i))
+    for _import in npm_imports:
+        has_lifecycle_build_target = bool(_import.lifecycle_hooks or _import.custom_postinstall)
+        package_store_name = utils.package_store_name(_import.package_key)
+        stores.append(
+            """    ({package_store_name}, {import_repo_name}),""".format(
+                package_store_name = json.encode(package_store_name),
+                import_repo_name = json.encode(_import.repo_name),
+            ),
+        )
+        if _import.replace_package:
+            source_overrides[package_store_name] = "Label({})".format(json.encode(_import.replace_package))
+        if _import.transitive_closure:
+            transitive_closure_stores.append(package_store_name)
+        if has_lifecycle_build_target:
+            lifecycle_stores.append(package_store_name)
         for link_package, _link_aliases in _import.link_packages.items():
             link_aliases = _link_aliases or [_import.package]
 
@@ -282,13 +292,20 @@ Valid pnpm workspace projects: {}
 
             # for each alias of this package
             for link_alias in link_aliases:
-                is_alias = link_alias != _import.package
                 is_dev = link_alias not in link_importer["dependencies"] and link_alias not in link_importer["optional_dependencies"]
 
-                links_pkg_bzl[link_package].append("""    link_{i}({maybe_alias}{maybe_dev})""".format(
-                    i = i,
-                    maybe_alias = '"{}"'.format(link_alias) if is_alias else "",
-                    maybe_dev = (", " if is_alias else "") + "dev=True" if is_dev else "",
+                links_pkg_bzl[link_package].append("""    _npm_link_imported_package_store(
+        name = {link_name},
+        dev = {dev},
+        root_package = {root_package},
+        link_visibility = {link_visibility},
+        package_store_name = {package_store_name},
+    )""".format(
+                    link_name = json.encode(link_alias),
+                    dev = str(is_dev),
+                    root_package = json.encode(root_package),
+                    link_visibility = starlark_codegen_utils.to_list_attr(_import.package_visibility),
+                    package_store_name = json.encode(utils.package_store_name(_import.package_key)),
                 ))
 
                 if "//visibility:public" in _import.package_visibility:
@@ -422,6 +439,10 @@ Valid pnpm workspace projects: {}
     defs_bzl_header.append("# buildifier: disable=bzl-visibility")
     defs_bzl_header.append("""load("@rules_js//npm/private:npm_link_all_packages.bzl", _npm_link_all_packages = "npm_link_all_packages_internal", _npm_link_targets = "npm_link_targets_internal")""")
 
+    defs_bzl_header.append("")
+    defs_bzl_header.append("# buildifier: disable=bzl-visibility")
+    defs_bzl_header.append("""load("@rules_js//npm/private:npm_import.bzl", _npm_imported_package_store = "npm_imported_package_store_internal", _npm_link_imported_package_store = "npm_link_imported_package_store_internal")""")
+
     if fp_links:
         defs_bzl_header.append("")
         defs_bzl_header.append("# buildifier: disable=bzl-visibility")
@@ -441,6 +462,25 @@ Valid pnpm workspace projects: {}
         "",
         npm_link_packages_const,
     ]
+
+    defs_bzl_contents.extend([
+        "",
+        "_STORES = [",
+        "\n".join(stores),
+        "]",
+        "",
+        "_SOURCE_OVERRIDES = {}".format(
+            starlark_codegen_utils.to_dict_attr(source_overrides, quote_value = False),
+        ),
+        "",
+        "_TRANSITIVE_CLOSURE_STORES = {}".format(
+            starlark_codegen_utils.to_list_attr(transitive_closure_stores),
+        ),
+        "",
+        "_LIFECYCLE_STORES = {}".format(
+            starlark_codegen_utils.to_list_attr(lifecycle_stores),
+        ),
+    ])
 
     # Only include visibility config and locations if package visibility is configured
     defs_bzl_contents.extend(["", npm_visibility_config] if npm_visibility_config else [])

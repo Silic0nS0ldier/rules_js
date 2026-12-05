@@ -11,35 +11,20 @@ load(
 PACKAGE = "fsevents"
 VERSION = "2.3.3"
 _ROOT_PACKAGE = ""
-_KEY = "fsevents@2.3.3"
 _PACKAGE_STORE_NAME = "fsevents@2.3.3"
 
 # Generated npm_imported_package_store_internal() wrapper target for npm package fsevents@2.3.3
 # buildifier: disable=function-docstring
 def npm_imported_package_store_internal():
     _npm_imported_package_store_internal(
-        key = _KEY,
         package = PACKAGE,
         version = VERSION,
         root_package = _ROOT_PACKAGE,
-        deps = {
-            ":.aspect_rules_js/node_modules/fsevents@2.3.3/pkg": "fsevents",
-        },
-        ref_deps = {},
-        lc_deps = {
-            ":.aspect_rules_js/node_modules/fsevents@2.3.3/pkg_pre_lc_lite": "fsevents",
-        },
         has_lifecycle_build_target = True,
         has_transitive_closure = False,
         npm_package_target = "@@_main~npm~npm__fsevents__2.3.3//:pkg",
         package_store_name = _PACKAGE_STORE_NAME,
-        lifecycle_hooks_env = {},
-        lifecycle_hooks_execution_requirements = {
-            "no-sandbox": "1",
-        },
-        use_default_shell_env = False,
-        exclude_package_contents = [],
-        exclude_package_contents_presets = ["basic"],
+        info = Label("@@_main~npm~npm__fsevents__2.3.3__links//:info"),
     )
 
 # Generated npm_link_imported_package_store_internal() for npm package fsevents@2.3.3
@@ -50,7 +35,6 @@ def npm_link_imported_package_store_internal(link_name = PACKAGE, dev = False):
         dev,
         root_package = _ROOT_PACKAGE,
         link_visibility = ["//visibility:public"],
-        bins = {},
         package_store_name = _PACKAGE_STORE_NAME,
     )
 

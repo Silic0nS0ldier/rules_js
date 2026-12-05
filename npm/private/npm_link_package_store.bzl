@@ -86,7 +86,8 @@ def _npm_link_package_store_impl(ctx):
 
     files = [utils.make_directory_symlink(ctx, root_symlink_path, package_store_directory.path)]
 
-    for bin_name, bin_path in ctx.attr.bins.items():
+    bins = ctx.attr.bins if ctx.attr.bins else store_info.bins
+    for bin_name, bin_path in bins.items():
         bin_file = ctx.actions.declare_file("node_modules/.bin/{}".format(bin_name))
         bin_path = "../{}/{}".format(package, bin_path)
         ctx.actions.write(
