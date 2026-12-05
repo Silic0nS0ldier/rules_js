@@ -9,12 +9,10 @@ _ATTRS = {
         mandatory = True,
     ),
     "package": attr.string(
-        doc = """The package name.""",
-        mandatory = True,
+        doc = """The package name. Defaults to the source NpmPackageInfo.""",
     ),
     "version": attr.string(
-        doc = """The package version.""",
-        mandatory = True,
+        doc = """The package version. Defaults to the source NpmPackageInfo.""",
     ),
 }
 
@@ -25,13 +23,22 @@ def _npm_package_internal_impl(ctx):
     else:
         fail("Expected src to be a source directory or an output directory")
 
+    package = ctx.attr.package
+    version = ctx.attr.version
+    if NpmPackageInfo in ctx.attr.src:
+        package = package or ctx.attr.src[NpmPackageInfo].package
+        version = version or ctx.attr.src[NpmPackageInfo].version
+
+    if not package or not version:
+        fail("{} must set package and version or use a source providing NpmPackageInfo".format(ctx.label))
+
     return [
         DefaultInfo(
             files = depset([dst]),
         ),
         NpmPackageInfo(
-            package = ctx.attr.package,
-            version = ctx.attr.version,
+            package = package,
+            version = version,
             src = dst,
             npm_package_store_infos = depset(),
         ),

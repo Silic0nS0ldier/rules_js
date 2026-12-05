@@ -6,6 +6,7 @@ load("@tar.bzl//tar:tar.bzl", "tar_lib")
 
 # buildifier: disable=bzl-visibility
 load("//js/private:js_info.bzl", "JsInfo")
+load(":npm_links.bzl", "NpmLinksDepsInfo", "NpmLinksInfo")
 load(":npm_package_info.bzl", "NpmPackageInfo")
 load(":npm_package_store_info.bzl", "NpmPackageStoreInfo")
 load(":utils.bzl", "utils")
@@ -162,28 +163,47 @@ If set, takes precedence over the package version in the `NpmPackageInfo` src.
     ),
 }
 
-def _npm_package_store_impl(ctx):
+def _inline_package_store_inputs(ctx):
+    return struct(
+        package = ctx.attr.package,
+        version = ctx.attr.version,
+        exclude_package_contents = ctx.attr.exclude_package_contents,
+        bins = {},
+        key = None,
+        deps = ctx.attr.deps.items(),
+    )
+
+def _provider_package_store_inputs(ctx):
+    info = ctx.attr.info[NpmLinksInfo]
+    return struct(
+        package = info.package,
+        version = info.version,
+        exclude_package_contents = info.exclude_package_contents,
+        bins = info.bins,
+        key = info.key,
+        deps = ctx.attr.deps[NpmLinksDepsInfo].deps if ctx.attr.deps else [],
+    )
+
+def _npm_package_store_impl(ctx, inputs):
+    package = inputs.package
+    version = inputs.version
+    exclude_package_contents = inputs.exclude_package_contents
+    bins = inputs.bins
+    key = inputs.key
+    deps = inputs.deps
+
     if ctx.attr.src:
         if NpmPackageInfo in ctx.attr.src:
-            package = ctx.attr.package if ctx.attr.package else ctx.attr.src[NpmPackageInfo].package
-            version = ctx.attr.version if ctx.attr.version else ctx.attr.src[NpmPackageInfo].version
+            package = package if package else ctx.attr.src[NpmPackageInfo].package
+            version = version if version else ctx.attr.src[NpmPackageInfo].version
         elif JsInfo in ctx.attr.src:
-            if not ctx.attr.package:
+            if not package:
                 msg = "Expected package to be specified in '{}' when src '{}' provides a JsInfo".format(ctx.label, ctx.attr.src[JsInfo].target)
                 fail(msg)
-            package = ctx.attr.package
-            version = ctx.attr.version if ctx.attr.version else "0.0.0"
+            version = version if version else "0.0.0"
         else:
             msg = "Expected src of '{}' to provide either NpmPackageInfo or JsInfo".format(ctx.label)
             fail(msg)
-    else:
-        # ctx.attr.src can be unspecified when the rule is a npm_package_store_internal; when it is _not_
-        # set, this is a terminal 3p package with ctx.attr.deps being the transitive closure of
-        # deps; this pattern is used to break circular dependencies between 3rd party npm deps; it
-        # is not used for 1st party deps
-        package = ctx.attr.package
-        version = ctx.attr.version
-
     if not package:
         fail("No package name specified to link to. Package name must either be specified explicitly via 'package' attribute or come from the 'src' 'JsInfo|NpmPackageInfo', typically a 'js_library|npm_package' target")
     if not version:
@@ -192,7 +212,7 @@ def _npm_package_store_impl(ctx):
     package_store_prefix = utils.package_store_prefix(ctx.label.repo_name, ctx.label.package)
     package_store_prefix_len = len(package_store_prefix)
 
-    package_key = "{}@{}".format(package, version)
+    package_key = key if key else "{}@{}".format(package, version)
     package_store_name = utils.package_store_name(package_key)
     package_store_directory = None
 
@@ -251,8 +271,8 @@ def _npm_package_store_impl(ctx):
                     ],
                     expand_directories = False,
                 )
-                if ctx.attr.exclude_package_contents:
-                    args.add_all(ctx.attr.exclude_package_contents, before_each = "--exclude")
+                if exclude_package_contents:
+                    args.add_all(exclude_package_contents, before_each = "--exclude")
 
                 ctx.actions.run(
                     executable = bsdtar.tarinfo.binary,
@@ -283,7 +303,7 @@ def _npm_package_store_impl(ctx):
 
         # dict of linked package store directories for fast membership checks below
         linked_package_store_directories = {}
-        for dep, _dep_aliases in ctx.attr.deps.items():
+        for dep, _dep_aliases in deps:
             dep_info = dep[NpmPackageStoreInfo]
             dep_aliases = _dep_aliases.split(",") if _dep_aliases else [dep_info.package]
             dep_package_store_directory = dep_info.package_store_directory
@@ -337,7 +357,7 @@ deps of npm_package_store must be in the same package.""" % (ctx.label.package, 
         # this, a tool resolving a first-party package *through its package-store
         # copy* (rather than the app-level link) cannot see the package's deps.
         # See https://github.com/aspect-build/rules_js/issues/2915
-        for dep, _dep_aliases in ctx.attr.deps.items():
+        for dep, _dep_aliases in deps:
             dep_info = dep[NpmPackageStoreInfo]
             dep_aliases = _dep_aliases.split(",") if _dep_aliases else [dep_info.package]
             dep_package_store_directory = dep_info.package_store_directory
@@ -354,13 +374,13 @@ deps of npm_package_store must be in the same package.""" % (ctx.label.package, 
             else:
                 direct_ref_deps[dep] = dep_aliases
     elif not ctx.attr.src:
-        # ctx.attr.src can be unspecified when the rule is a npm_package_store_internal; when it is _not_
+        # ctx.attr.src can be unspecified for provider-backed reference targets; when it is not
         # set, this is a terminal 3p package with ctx.attr.deps being the transitive closure of
         # deps; this pattern is used to break circular dependencies between 3rd party npm deps; it
         # is not used for 1st party deps
         deps_map = {}
         deps_with_ref_deps = []
-        for dep, _dep_aliases in ctx.attr.deps.items():
+        for dep, _dep_aliases in deps:
             dep_info = dep[NpmPackageStoreInfo]
 
             # create a map of deps that have package store directories
@@ -412,7 +432,7 @@ deps of npm_package_store must be in the same package.""" % (ctx.label.package, 
 
     # Include the store and js info of all dependencies expected to be linked
     if ctx.attr.src:
-        for target in ctx.attr.deps:
+        for target, _aliases in deps:
             dep_js_info = target[JsInfo]
             sources_depsets.append(dep_js_info.transitive_sources)
             types_depsets.append(dep_js_info.transitive_types)
@@ -422,7 +442,7 @@ deps of npm_package_store must be in the same package.""" % (ctx.label.package, 
         for npm_package_store_info in npm_package_store_infos:
             transitive_files_depsets.append(npm_package_store_info.transitive_files)
     else:
-        # ctx.attr.src can be unspecified when the rule is a npm_package_store_internal; when ctx.attr.src is
+        # ctx.attr.src can be unspecified for provider-backed reference targets; when ctx.attr.src is
         # _not_ set, this is a terminal 3p package with ctx.attr.deps being the transitive closure
         # of deps; this pattern is used to break circular dependencies between 3rd party npm deps;
         # it is not used for 1st party deps; because npm_package_store_infos is the transitive
@@ -452,6 +472,7 @@ deps of npm_package_store must be in the same package.""" % (ctx.label.package, 
         ),
         NpmPackageStoreInfo(
             key = package_key,
+            bins = bins,
             root_package = ctx.label.package,
             package = package,
             version = version,
@@ -475,9 +496,16 @@ deps of npm_package_store must be in the same package.""" % (ctx.label.package, 
 
     return providers
 
+def _npm_package_store_inline_impl(ctx):
+    return _npm_package_store_impl(ctx, _inline_package_store_inputs(ctx))
+
+def _npm_package_store_provider_impl(ctx):
+    return _npm_package_store_impl(ctx, _provider_package_store_inputs(ctx))
+
 npm_package_store_lib = struct(
     attrs = _ATTRS,
-    implementation = _npm_package_store_impl,
+    implementation = _npm_package_store_inline_impl,
+    provider_implementation = _npm_package_store_provider_impl,
     provides = [DefaultInfo, NpmPackageStoreInfo],
     toolchains = [
         Label("@bazel_lib//lib:copy_directory_toolchain_type"),

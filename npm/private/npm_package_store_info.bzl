@@ -8,6 +8,7 @@ NpmPackageStoreInfo = provider(
     symlinked node_modules trees.""",
     fields = {
         "key": "a unique package store key",
+        "bins": "dictionary of node_modules/.bin entries",
         "root_package": "package that this npm package store is linked at",
         "package": "name of this npm package",
         "version": "version of this npm package",
