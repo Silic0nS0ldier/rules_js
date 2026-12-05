@@ -126,6 +126,7 @@ sh_test(
 write_source_files(
     name = "write_next_links_defs",
     files = {
+        "snapshots/next_links_BUILD.bazel": "@npm__next__15.2.6_1816342077__links//:BUILD.bazel",
         "snapshots/next_links_defs.bzl": "@npm__next__15.2.6_1816342077__links//:defs.bzl",
     },
     tags = [

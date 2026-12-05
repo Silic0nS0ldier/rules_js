@@ -11,75 +11,20 @@ load(
 PACKAGE = "@vscode/vsce-sign"
 VERSION = "2.0.9"
 _ROOT_PACKAGE = "<LOCKVERSION>"
-_KEY = "@vscode/vsce-sign@2.0.9"
 _PACKAGE_STORE_NAME = "@vscode+vsce-sign@2.0.9"
 
 # Generated npm_imported_package_store_internal() wrapper target for npm package @vscode/vsce-sign@2.0.9
 # buildifier: disable=function-docstring
 def npm_imported_package_store_internal():
     _npm_imported_package_store_internal(
-        key = _KEY,
         package = PACKAGE,
         version = VERSION,
         root_package = _ROOT_PACKAGE,
-        deps = select({
-            "@@rules_js~//platforms/pnpm:darwin_arm64": {
-                ":.aspect_rules_js/node_modules/@vscode+vsce-sign-darwin-arm64@2.0.6": "@vscode/vsce-sign-darwin-arm64",
-            },
-            "@@rules_js~//platforms/pnpm:darwin_x64": {
-                ":.aspect_rules_js/node_modules/@vscode+vsce-sign-darwin-x64@2.0.6": "@vscode/vsce-sign-darwin-x64",
-            },
-            "@@rules_js~//platforms/pnpm:linux_arm": {
-                ":.aspect_rules_js/node_modules/@vscode+vsce-sign-linux-arm@2.0.6": "@vscode/vsce-sign-linux-arm",
-            },
-            "@@rules_js~//platforms/pnpm:linux_arm64": {
-                ":.aspect_rules_js/node_modules/@vscode+vsce-sign-linux-arm64@2.0.6": "@vscode/vsce-sign-linux-arm64",
-            },
-            "@@rules_js~//platforms/pnpm:linux_x64": {
-                ":.aspect_rules_js/node_modules/@vscode+vsce-sign-linux-x64@2.0.6": "@vscode/vsce-sign-linux-x64",
-            },
-            "@@rules_js~//platforms/pnpm:win32_arm64": {
-                ":.aspect_rules_js/node_modules/@vscode+vsce-sign-win32-arm64@2.0.6": "@vscode/vsce-sign-win32-arm64",
-            },
-            "@@rules_js~//platforms/pnpm:win32_x64": {
-                ":.aspect_rules_js/node_modules/@vscode+vsce-sign-win32-x64@2.0.6": "@vscode/vsce-sign-win32-x64",
-            },
-            "//conditions:default": {},
-        }),
-        ref_deps = select({
-            "@@rules_js~//platforms/pnpm:darwin_arm64": {
-                ":.aspect_rules_js/node_modules/@vscode+vsce-sign-darwin-arm64@2.0.6/ref": "@vscode/vsce-sign-darwin-arm64",
-            },
-            "@@rules_js~//platforms/pnpm:darwin_x64": {
-                ":.aspect_rules_js/node_modules/@vscode+vsce-sign-darwin-x64@2.0.6/ref": "@vscode/vsce-sign-darwin-x64",
-            },
-            "@@rules_js~//platforms/pnpm:linux_arm": {
-                ":.aspect_rules_js/node_modules/@vscode+vsce-sign-linux-arm@2.0.6/ref": "@vscode/vsce-sign-linux-arm",
-            },
-            "@@rules_js~//platforms/pnpm:linux_arm64": {
-                ":.aspect_rules_js/node_modules/@vscode+vsce-sign-linux-arm64@2.0.6/ref": "@vscode/vsce-sign-linux-arm64",
-            },
-            "@@rules_js~//platforms/pnpm:linux_x64": {
-                ":.aspect_rules_js/node_modules/@vscode+vsce-sign-linux-x64@2.0.6/ref": "@vscode/vsce-sign-linux-x64",
-            },
-            "@@rules_js~//platforms/pnpm:win32_arm64": {
-                ":.aspect_rules_js/node_modules/@vscode+vsce-sign-win32-arm64@2.0.6/ref": "@vscode/vsce-sign-win32-arm64",
-            },
-            "@@rules_js~//platforms/pnpm:win32_x64": {
-                ":.aspect_rules_js/node_modules/@vscode+vsce-sign-win32-x64@2.0.6/ref": "@vscode/vsce-sign-win32-x64",
-            },
-            "//conditions:default": {},
-        }),
-        lc_deps = {},
         has_lifecycle_build_target = False,
         has_transitive_closure = False,
         npm_package_target = "@@rules_js~~npm~lock-<LOCKVERSION>__at_vscode_vsce-sign__2.0.9//:pkg",
         package_store_name = _PACKAGE_STORE_NAME,
-        lifecycle_hooks_env = {},
-        lifecycle_hooks_execution_requirements = {},
-        use_default_shell_env = False,
-        exclude_package_contents = [],
-        exclude_package_contents_presets = ["basic"],
+        info = Label("@@rules_js~~npm~lock-<LOCKVERSION>__at_vscode_vsce-sign__2.0.9__links//:info"),
     )
 
 # Generated npm_link_imported_package_store_internal() for npm package @vscode/vsce-sign@2.0.9
@@ -90,7 +35,6 @@ def npm_link_imported_package_store_internal(link_name = PACKAGE, dev = False):
         dev,
         root_package = _ROOT_PACKAGE,
         link_visibility = ["//visibility:public"],
-        bins = {},
         package_store_name = _PACKAGE_STORE_NAME,
     )
 

@@ -11,95 +11,20 @@ load(
 PACKAGE = "next"
 VERSION = "15.2.6(react-dom@19.2.4(react@19.2.4))(react@19.2.4)"
 _ROOT_PACKAGE = ""
-_KEY = "next@15.2.6(react-dom@19.2.4(react@19.2.4))(react@19.2.4)"
 _PACKAGE_STORE_NAME = "next@15.2.6_1816342077"
 
 # Generated npm_imported_package_store_internal() wrapper target for npm package next@15.2.6(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
 # buildifier: disable=function-docstring
 def npm_imported_package_store_internal():
     _npm_imported_package_store_internal(
-        key = _KEY,
         package = PACKAGE,
         version = VERSION,
         root_package = _ROOT_PACKAGE,
-        deps = {
-            ":.aspect_rules_js/node_modules/@next+env@15.2.6": "@next/env",
-            ":.aspect_rules_js/node_modules/@swc+counter@0.1.3": "@swc/counter",
-            ":.aspect_rules_js/node_modules/@swc+helpers@0.5.15": "@swc/helpers",
-            ":.aspect_rules_js/node_modules/busboy@1.6.0": "busboy",
-            ":.aspect_rules_js/node_modules/caniuse-lite@1.0.30001781": "caniuse-lite",
-            ":.aspect_rules_js/node_modules/postcss@8.4.31": "postcss",
-            ":.aspect_rules_js/node_modules/react@19.2.4": "react",
-            ":.aspect_rules_js/node_modules/react-dom@19.2.4_react@19.2.4": "react-dom",
-            ":.aspect_rules_js/node_modules/styled-jsx@5.1.6_react@19.2.4": "styled-jsx",
-            ":.aspect_rules_js/node_modules/sharp@0.33.5": "sharp",
-        } | select({
-            "@@rules_js~//platforms/pnpm:darwin_arm64": {
-                ":.aspect_rules_js/node_modules/@next+swc-darwin-arm64@15.2.5": "@next/swc-darwin-arm64",
-            },
-            "@@rules_js~//platforms/pnpm:darwin_x64": {
-                ":.aspect_rules_js/node_modules/@next+swc-darwin-x64@15.2.5": "@next/swc-darwin-x64",
-            },
-            "@@rules_js~//platforms/pnpm:linux_arm64": {
-                ":.aspect_rules_js/node_modules/@next+swc-linux-arm64-gnu@15.2.5": "@next/swc-linux-arm64-gnu",
-                ":.aspect_rules_js/node_modules/@next+swc-linux-arm64-musl@15.2.5": "@next/swc-linux-arm64-musl",
-            },
-            "@@rules_js~//platforms/pnpm:linux_x64": {
-                ":.aspect_rules_js/node_modules/@next+swc-linux-x64-gnu@15.2.5": "@next/swc-linux-x64-gnu",
-                ":.aspect_rules_js/node_modules/@next+swc-linux-x64-musl@15.2.5": "@next/swc-linux-x64-musl",
-            },
-            "@@rules_js~//platforms/pnpm:win32_arm64": {
-                ":.aspect_rules_js/node_modules/@next+swc-win32-arm64-msvc@15.2.5": "@next/swc-win32-arm64-msvc",
-            },
-            "@@rules_js~//platforms/pnpm:win32_x64": {
-                ":.aspect_rules_js/node_modules/@next+swc-win32-x64-msvc@15.2.5": "@next/swc-win32-x64-msvc",
-            },
-            "//conditions:default": {},
-        }),
-        ref_deps = {
-            ":.aspect_rules_js/node_modules/@next+env@15.2.6/ref": "@next/env",
-            ":.aspect_rules_js/node_modules/@swc+counter@0.1.3/ref": "@swc/counter",
-            ":.aspect_rules_js/node_modules/@swc+helpers@0.5.15/ref": "@swc/helpers",
-            ":.aspect_rules_js/node_modules/busboy@1.6.0/ref": "busboy",
-            ":.aspect_rules_js/node_modules/caniuse-lite@1.0.30001781/ref": "caniuse-lite",
-            ":.aspect_rules_js/node_modules/postcss@8.4.31/ref": "postcss",
-            ":.aspect_rules_js/node_modules/react@19.2.4/ref": "react",
-            ":.aspect_rules_js/node_modules/react-dom@19.2.4_react@19.2.4/ref": "react-dom",
-            ":.aspect_rules_js/node_modules/styled-jsx@5.1.6_react@19.2.4/ref": "styled-jsx",
-            ":.aspect_rules_js/node_modules/sharp@0.33.5/ref": "sharp",
-        } | select({
-            "@@rules_js~//platforms/pnpm:darwin_arm64": {
-                ":.aspect_rules_js/node_modules/@next+swc-darwin-arm64@15.2.5/ref": "@next/swc-darwin-arm64",
-            },
-            "@@rules_js~//platforms/pnpm:darwin_x64": {
-                ":.aspect_rules_js/node_modules/@next+swc-darwin-x64@15.2.5/ref": "@next/swc-darwin-x64",
-            },
-            "@@rules_js~//platforms/pnpm:linux_arm64": {
-                ":.aspect_rules_js/node_modules/@next+swc-linux-arm64-gnu@15.2.5/ref": "@next/swc-linux-arm64-gnu",
-                ":.aspect_rules_js/node_modules/@next+swc-linux-arm64-musl@15.2.5/ref": "@next/swc-linux-arm64-musl",
-            },
-            "@@rules_js~//platforms/pnpm:linux_x64": {
-                ":.aspect_rules_js/node_modules/@next+swc-linux-x64-gnu@15.2.5/ref": "@next/swc-linux-x64-gnu",
-                ":.aspect_rules_js/node_modules/@next+swc-linux-x64-musl@15.2.5/ref": "@next/swc-linux-x64-musl",
-            },
-            "@@rules_js~//platforms/pnpm:win32_arm64": {
-                ":.aspect_rules_js/node_modules/@next+swc-win32-arm64-msvc@15.2.5/ref": "@next/swc-win32-arm64-msvc",
-            },
-            "@@rules_js~//platforms/pnpm:win32_x64": {
-                ":.aspect_rules_js/node_modules/@next+swc-win32-x64-msvc@15.2.5/ref": "@next/swc-win32-x64-msvc",
-            },
-            "//conditions:default": {},
-        }),
-        lc_deps = {},
         has_lifecycle_build_target = False,
         has_transitive_closure = False,
         npm_package_target = "@@rules_js~~npm~npm__next__15.2.6_1816342077//:pkg",
         package_store_name = _PACKAGE_STORE_NAME,
-        lifecycle_hooks_env = {},
-        lifecycle_hooks_execution_requirements = {},
-        use_default_shell_env = False,
-        exclude_package_contents = [],
-        exclude_package_contents_presets = ["basic"],
+        info = Label("@@rules_js~~npm~npm__next__15.2.6_1816342077__links//:info"),
     )
 
 # Generated npm_link_imported_package_store_internal() for npm package next@15.2.6(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -110,7 +35,6 @@ def npm_link_imported_package_store_internal(link_name = PACKAGE, dev = False):
         dev,
         root_package = _ROOT_PACKAGE,
         link_visibility = ["//visibility:public"],
-        bins = {},
         package_store_name = _PACKAGE_STORE_NAME,
     )
 

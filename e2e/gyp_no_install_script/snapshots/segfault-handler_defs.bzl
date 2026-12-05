@@ -11,45 +11,20 @@ load(
 PACKAGE = "segfault-handler"
 VERSION = "1.3.0"
 _ROOT_PACKAGE = ""
-_KEY = "segfault-handler@1.3.0"
 _PACKAGE_STORE_NAME = "segfault-handler@1.3.0"
 
 # Generated npm_imported_package_store_internal() wrapper target for npm package segfault-handler@1.3.0
 # buildifier: disable=function-docstring
 def npm_imported_package_store_internal():
     _npm_imported_package_store_internal(
-        key = _KEY,
         package = PACKAGE,
         version = VERSION,
         root_package = _ROOT_PACKAGE,
-        deps = {
-            ":.aspect_rules_js/node_modules/segfault-handler@1.3.0/pkg": "segfault-handler",
-            ":.aspect_rules_js/node_modules/bindings@1.5.0": "bindings",
-            ":.aspect_rules_js/node_modules/nan@2.23.0": "nan",
-            ":.aspect_rules_js/node_modules/node-gyp@11.5.0": "node-gyp",
-        },
-        ref_deps = {
-            ":.aspect_rules_js/node_modules/bindings@1.5.0/ref": "bindings",
-            ":.aspect_rules_js/node_modules/nan@2.23.0/ref": "nan",
-            ":.aspect_rules_js/node_modules/node-gyp@11.5.0/ref": "node-gyp",
-        },
-        lc_deps = {
-            ":.aspect_rules_js/node_modules/segfault-handler@1.3.0/pkg_pre_lc_lite": "segfault-handler",
-            ":.aspect_rules_js/node_modules/bindings@1.5.0": "bindings",
-            ":.aspect_rules_js/node_modules/nan@2.23.0": "nan",
-            ":.aspect_rules_js/node_modules/node-gyp@11.5.0": "node-gyp",
-        },
         has_lifecycle_build_target = True,
         has_transitive_closure = False,
         npm_package_target = "@@rules_js~~npm~npm__segfault-handler__1.3.0//:pkg",
         package_store_name = _PACKAGE_STORE_NAME,
-        lifecycle_hooks_env = {},
-        lifecycle_hooks_execution_requirements = {
-            "no-sandbox": "1",
-        },
-        use_default_shell_env = True,
-        exclude_package_contents = [],
-        exclude_package_contents_presets = ["basic"],
+        info = Label("@@rules_js~~npm~npm__segfault-handler__1.3.0__links//:info"),
     )
 
 # Generated npm_link_imported_package_store_internal() for npm package segfault-handler@1.3.0
@@ -60,7 +35,6 @@ def npm_link_imported_package_store_internal(link_name = PACKAGE, dev = False):
         dev,
         root_package = _ROOT_PACKAGE,
         link_visibility = ["//visibility:public"],
-        bins = {},
         package_store_name = _PACKAGE_STORE_NAME,
     )
 

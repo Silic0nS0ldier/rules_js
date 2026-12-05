@@ -16,22 +16,30 @@ BZLMOD_FILES = {
     "is-odd-v0_resolved.json": "@REPO_NAME//VERSION:is-odd-v0/resolved.json",
 
     # Circular deps, lifecycle hooks
+    "aspect_test_a_links_BUILD.bazel": "@REPO_NAME__at_aspect-test_a__5.0.2__links//:BUILD.bazel",
     "aspect_test_a_links_defs.bzl": "@REPO_NAME__at_aspect-test_a__5.0.2__links//:defs.bzl",
+    "aspect_test_b_links_BUILD.bazel": "@REPO_NAME__at_aspect-test_b__5.0.2__links//:BUILD.bazel",
     "aspect_test_b_links_defs.bzl": "@REPO_NAME__at_aspect-test_b__5.0.2__links//:defs.bzl",
+    "aspect_test_c_links_BUILD.bazel": "@REPO_NAME__at_aspect-test_c__2.0.0__links//:BUILD.bazel",
     "aspect_test_c_links_defs.bzl": "@REPO_NAME__at_aspect-test_c__2.0.0__links//:defs.bzl",
 
     # hasBin, optional deps, deps and across versions
+    "rollup_links_BUILD.bazel": "@REPO_NAME__rollup__2.14.0__links//:BUILD.bazel",
     "rollup_links_defs.bzl": "@REPO_NAME__rollup__2.14.0__links//:defs.bzl",
     "rollup_package_json.bzl": "@REPO_NAME__rollup__2.14.0//:package_json.bzl",
     "rollup3_package_json.bzl": "@REPO_NAME__rollup__3.29.4//:package_json.bzl",
 
     # file: tarball packages
     "lodash_resolved.json": "@REPO_NAME//VERSION:lodash/resolved.json",
+    "lodash-4.17.21_tgz_BUILD.bazel": "@REPO_NAME__lodash__file_.._vendored_lodash-4.17.21.tgz__links//:BUILD.bazel",
     "lodash-4.17.21_tgz_defs.bzl": "@REPO_NAME__lodash__file_.._vendored_lodash-4.17.21.tgz__links//:defs.bzl",
 
     # optional deps, os/cpu conditions
+    "esbuild_links_BUILD.bazel": "@REPO_NAME__esbuild__0.27.0__links//:BUILD.bazel",
     "esbuild_links_defs.bzl": "@REPO_NAME__esbuild__0.27.0__links//:defs.bzl",
+    "sass-embedded_links_BUILD.bazel": "@REPO_NAME__sass-embedded__1.97.3__links//:BUILD.bazel",
     "sass-embedded_links_defs.bzl": "@REPO_NAME__sass-embedded__1.97.3__links//:defs.bzl",
+    "vscode_vsce-sign_links_BUILD.bazel": "@REPO_NAME__at_vscode_vsce-sign__2.0.9__links//:BUILD.bazel",
     "vscode_vsce-sign_links_defs.bzl": "@REPO_NAME__at_vscode_vsce-sign__2.0.9__links//:defs.bzl",
 }
 

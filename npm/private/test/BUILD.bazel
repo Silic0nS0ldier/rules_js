@@ -7,6 +7,7 @@ load("@rules_js//js:defs.bzl", "js_binary", "js_image_layer", "js_test")
 load("@rules_shell//shell:sh_test.bzl", "sh_test")
 load(":generated_pkg_json_test.bzl", "generated_pkg_json_test")
 load(":npm_auth_test.bzl", "npm_auth_failure_test_suite", "npm_auth_test_suite")
+load(":npm_package_store_test.bzl", "npm_package_store_test_suite")
 load(":npm_package_visibility_test.bzl", "npm_package_visibility_tests")
 load(":npmrc_test.bzl", "npmrc_tests")
 load(":parse_pnpm_lock_tests.bzl", "parse_pnpm_lock_tests")
@@ -43,6 +44,8 @@ generated_pkg_json_test(name = "test_generated_pkg_json")
 
 npm_package_visibility_tests(name = "test_npm_package_visibility")
 
+npm_package_store_test_suite(name = "test_npm_package_store")
+
 npm_auth_test_suite()
 
 npm_auth_failure_test_suite(name = "npm_auth_failure_tests")
@@ -53,10 +56,15 @@ write_source_files(
         "snapshots/npm_defs.bzl": "@npm//:defs.bzl",
         "snapshots/npm_defs-no_optional.bzl": "@npm-no_optional//:defs.bzl",
         "snapshots/npm_defs-no_dev.bzl": "@npm-no_dev//:defs.bzl",
+        "snapshots/unused_links_BUILD.bazel": "@npm__unused__0.2.2__links//:BUILD.bazel",
         "snapshots/unused_links_defs.bzl": "@npm__unused__0.2.2__links//:defs.bzl",
+        "snapshots/fsevents_links_BUILD.bazel": "@npm__fsevents__2.3.3__links//:BUILD.bazel",
         "snapshots/fsevents_links_defs.bzl": "@npm__fsevents__2.3.3__links//:defs.bzl",
+        "snapshots/circular_links_BUILD.bazel": "@npm__es5-ext__0.10.64__links//:BUILD.bazel",
         "snapshots/circular_links_defs.bzl": "@npm__es5-ext__0.10.64__links//:defs.bzl",
+        "snapshots/closure-compiler_links_BUILD.bazel": "@npm__google-closure-compiler__20251111.0.0__links//:BUILD.bazel",
         "snapshots/closure-compiler_links_defs.bzl": "@npm__google-closure-compiler__20251111.0.0__links//:defs.bzl",
+        "snapshots/rollup_links_BUILD.bazel": "@npm__rollup__4.55.2__links//:BUILD.bazel",
         "snapshots/rollup_links_defs.bzl": "@npm__rollup__4.55.2__links//:defs.bzl",
         "snapshots/package_json.bzl": "@npm__rollup__4.55.2//:package_json.bzl",
         "snapshots/package_json_with_dashes.bzl": "@npm__webpack-bundle-analyzer__4.5.0_bufferutil_4.0.8//:package_json.bzl",

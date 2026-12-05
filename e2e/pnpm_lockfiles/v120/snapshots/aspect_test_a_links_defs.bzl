@@ -11,38 +11,20 @@ load(
 PACKAGE = "@aspect-test/a"
 VERSION = "5.0.2"
 _ROOT_PACKAGE = "<LOCKVERSION>"
-_KEY = "@aspect-test/a@5.0.2"
 _PACKAGE_STORE_NAME = "@aspect-test+a@5.0.2"
 
 # Generated npm_imported_package_store_internal() wrapper target for npm package @aspect-test/a@5.0.2
 # buildifier: disable=function-docstring
 def npm_imported_package_store_internal():
     _npm_imported_package_store_internal(
-        key = _KEY,
         package = PACKAGE,
         version = VERSION,
         root_package = _ROOT_PACKAGE,
-        deps = {
-            ":.aspect_rules_js/node_modules/@aspect-test+a@5.0.2/pkg": "@aspect-test/a",
-            ":.aspect_rules_js/node_modules/@aspect-test+b@5.0.2/pkg": "@aspect-test/b",
-            ":.aspect_rules_js/node_modules/@aspect-test+c@2.0.2/pkg": "@aspect-test/c",
-            ":.aspect_rules_js/node_modules/@aspect-test+d@2.0.0_@aspect-test+c@2.0.2/pkg": "@aspect-test/d",
-        },
-        ref_deps = {
-            ":.aspect_rules_js/node_modules/@aspect-test+b@5.0.2/ref": "@aspect-test/b",
-            ":.aspect_rules_js/node_modules/@aspect-test+c@2.0.2/ref": "@aspect-test/c",
-            ":.aspect_rules_js/node_modules/@aspect-test+d@2.0.0_@aspect-test+c@2.0.2/ref": "@aspect-test/d",
-        },
-        lc_deps = {},
         has_lifecycle_build_target = False,
         has_transitive_closure = True,
         npm_package_target = "@@rules_js~~npm~lock-<LOCKVERSION>__at_aspect-test_a__5.0.2//:pkg",
         package_store_name = _PACKAGE_STORE_NAME,
-        lifecycle_hooks_env = {},
-        lifecycle_hooks_execution_requirements = {},
-        use_default_shell_env = False,
-        exclude_package_contents = [],
-        exclude_package_contents_presets = ["basic"],
+        info = Label("@@rules_js~~npm~lock-<LOCKVERSION>__at_aspect-test_a__5.0.2__links//:info"),
     )
 
 # Generated npm_link_imported_package_store_internal() for npm package @aspect-test/a@5.0.2
@@ -53,7 +35,6 @@ def npm_link_imported_package_store_internal(link_name = PACKAGE, dev = False):
         dev,
         root_package = _ROOT_PACKAGE,
         link_visibility = ["//visibility:public"],
-        bins = {},
         package_store_name = _PACKAGE_STORE_NAME,
     )
 
